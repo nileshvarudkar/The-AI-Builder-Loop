@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Engineering &amp; AI Governance Brief — December 4, 2026</title>
+  <style>
+    :root{--bg:#f4f7fb;--paper:#fff;--ink:#172033;--muted:#5b667a;--line:#d9e1ec;--navy:#102a43;--blue:#1f5f99;--teal:#087f8c;--mint:#e9f8f5;--gold:#8a5a00;--goldbg:#fff4d6;--red:#9b2c2c;--redbg:#fff0f0;--shadow:0 8px 24px rgba(16,42,67,.08)}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif} a{color:var(--blue);text-underline-offset:3px} a:hover{text-decoration-thickness:2px} .wrap{max-width:1080px;margin:auto;padding:20px}.mast{background:linear-gradient(135deg,#102a43,#155e75 65%,#087f8c);color:#fff;border-radius:22px;padding:32px;box-shadow:var(--shadow)}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.9}.mast h1{font-size:clamp(2rem,6vw,4rem);line-height:1.02;margin:.25rem 0 1rem;max-width:850px}.dek{font-size:1.1rem;max-width:760px;margin:0}.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.pill{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 10px;font-size:.82rem;background:rgba(255,255,255,.1)}nav{display:flex;gap:8px;overflow:auto;padding:14px 0 6px}nav a{white-space:nowrap;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 11px;text-decoration:none;font-size:.86rem}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:var(--shadow)}h2{color:var(--navy);font-size:1.65rem;line-height:1.15;margin:0 0 14px}h3{color:var(--navy);line-height:1.2;margin:.2rem 0 .6rem}.lead{font-size:1.08rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.metric{background:var(--mint);border-left:4px solid var(--teal);border-radius:12px;padding:14px}.metric strong{display:block;font-size:1.42rem;color:var(--navy)}.small{font-size:.88rem;color:var(--muted)}.legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tag{font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:4px 8px;background:#e8eef6;color:var(--navy)}.tag.privacy{background:#e6f7f2;color:#00695c}.tag.gov{background:#e9efff;color:#29448f}.tag.preprint{background:var(--goldbg);color:var(--gold)}.tag.peer{background:#e7f7e9;color:#22632b}.tag.official{background:#ede9fe;color:#5b21b6}.developments{display:grid;gap:16px}.development{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.development .kicker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.source{font-size:.91rem;color:var(--muted);margin:.15rem 0 1rem}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fact{background:#f7f9fc;border-radius:11px;padding:12px}.fact b{display:block;color:var(--navy);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}.limit{background:var(--redbg);border-left:3px solid var(--red)}.hyp{background:var(--goldbg);border-left:3px solid #d69e2e}.measured{background:var(--mint);border-left:3px solid var(--teal)}figure{margin:16px 0}figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}.research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.research-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfcfe}.build{border:2px solid var(--teal);background:linear-gradient(180deg,#f2fffc,#fff)}ol,ul{padding-left:1.25rem}.signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.signal{border-top:4px solid var(--blue);background:#f7f9fc;border-radius:8px;padding:14px}.action{background:var(--navy);color:#fff;border-radius:16px;padding:20px}.action h2{color:#fff}.sources li{margin:.5rem 0}.note{border-left:4px solid #8b5cf6;padding:10px 14px;background:#f4f0ff;border-radius:8px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:10}@media(max-width:760px){.wrap{padding:12px}.mast{padding:24px 20px}.grid,.facts,.research-grid,.signals{grid-template-columns:1fr}.panel,.development{padding:18px}}@media(prefers-color-scheme:dark){:root{--bg:#0d1522;--paper:#142033;--ink:#edf4ff;--muted:#b8c4d6;--line:#304058;--navy:#e6f2ff;--blue:#7cc4ff;--mint:#123b39;--goldbg:#40351b;--gold:#ffd777;--redbg:#3c2025;--red:#ff9aa2;--shadow:none}.fact,.research-card,.signal{background:#19273b}.tag{background:#293a54;color:#e6f2ff}.tag.gov{background:#263b65;color:#bcd2ff}.tag.privacy{background:#153e3c;color:#9ce8db}.tag.peer{background:#183d25;color:#a7e4ad}.tag.official{background:#352d58;color:#d4c7ff}.note{background:#2d2747}.action{background:#0e3b55}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+  <header class="mast">
+    <div class="eyebrow">Daily evidence brief · 4 December 2026</div>
+    <h1>Keep authority outside the agent</h1>
+    <p class="dek">New evidence converges on a practical control pattern: let an agent propose; require an independent, deterministic gate to authenticate, authorize, recompute privacy constraints, and record what actually executed.</p>
+    <div class="meta"><span class="pill">10 developments</span><span class="pill">5 AI governance &amp; security</span><span class="pill">5 privacy engineering</span><span class="pill">Primary sources screened through 4 Dec 2026</span></div>
+  </header>
+  <nav aria-label="Brief sections"><a href="#executive">Executive read</a><a href="#developments">10 developments</a><a href="#research">Top research</a><a href="#build">Research to Build</a><a href="#signals">Signals</a><a href="#sources">Sources</a></nav>
+  <main id="main">
+    <section id="executive" class="panel">
+      <h2>Executive read</h2>
+      <p class="lead"><strong>Decision:</strong> treat an agent’s reasoning trace as a proposal, never as proof of authority. The strongest current results come from controls that recompute permission from trusted state at the tool boundary.</p>
+      <div class="grid">
+        <div class="metric"><strong>88.9%</strong>of side-effecting injection goals blocked by a controlled-autonomy gateway on AgentDojo; 91 of 97 user tasks were unaffected.</div>
+        <div class="metric"><strong>0 / 1,840</strong>verified malicious DP-configuration episodes exceeded policy when an external checker recomputed privacy loss from trusted facts.</div>
+        <div class="metric"><strong>18.8–25.5%</strong>cross-department leakage in naïve shared memory was removed by derivation-gated retrieval in six experiments.</div>
+        <div class="metric"><strong>73.5%</strong>of credential-leak issues in a large agent-skill study were caused by debug logging that exposed stdout to the model context.</div>
+      </div>
+      <p class="small">Numbers above come from different studies and are not directly comparable. They are reported to show the kinds of controls and failure modes now measurable.</p>
+      <figure aria-labelledby="figcap">
+        <svg role="img" aria-labelledby="svgtitle svgdesc" viewBox="0 0 980 250" width="100%">
+          <title id="svgtitle">External control plane for agent actions</title><desc id="svgdesc">A five-step flow from an untrusted agent proposal through identity, authorization, privacy and risk checks, to execution and signed audit evidence.</desc>
+          <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#1f5f99"/><stop offset="1" stop-color="#087f8c"/></linearGradient></defs>
+          <rect x="10" y="45" width="180" height="95" rx="16" fill="#fff4d6" stroke="#8a5a00" stroke-width="2"/><text x="100" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="#172033">Agent proposes</text><text x="100" y="108" text-anchor="middle" font-size="14" fill="#5b667a">intent + tool + args</text>
+          <path d="M190 92 H225" stroke="#5b667a" stroke-width="3" marker-end="url(#arrow)"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b667a"/></marker></defs>
+          <rect x="225" y="20" width="180" height="145" rx="16" fill="url(#g)"/><text x="315" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="white">External gate</text><text x="315" y="87" text-anchor="middle" font-size="14" fill="white">identity + tenant</text><text x="315" y="110" text-anchor="middle" font-size="14" fill="white">capability + expiry</text><text x="315" y="133" text-anchor="middle" font-size="14" fill="white">intent binding</text>
+          <path d="M405 92 H440" stroke="#5b667a" stroke-width="3" marker-end="url(#arrow)"/>
+          <rect x="440" y="20" width="190" height="145" rx="16" fill="#e9f8f5" stroke="#087f8c" stroke-width="2"/><text x="535" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="#172033">Policy checkers</text><text x="535" y="87" text-anchor="middle" font-size="14" fill="#172033">risk + destination</text><text x="535" y="110" text-anchor="middle" font-size="14" fill="#172033">privacy budget</text><text x="535" y="133" text-anchor="middle" font-size="14" fill="#172033">lineage permissions</text>
+          <path d="M630 92 H665" stroke="#5b667a" stroke-width="3" marker-end="url(#arrow)"/>
+          <rect x="665" y="45" width="140" height="95" rx="16" fill="#e7f7e9" stroke="#22632b" stroke-width="2"/><text x="735" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="#172033">Execute</text><text x="735" y="108" text-anchor="middle" font-size="14" fill="#5b667a">least privilege</text>
+          <path d="M805 92 H840" stroke="#5b667a" stroke-width="3" marker-end="url(#arrow)"/>
+          <rect x="840" y="45" width="130" height="95" rx="16" fill="#e9efff" stroke="#29448f" stroke-width="2"/><text x="905" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="#172033">Evidence</text><text x="905" y="108" text-anchor="middle" font-size="14" fill="#5b667a">signed audit</text>
+          <path d="M535 165 V215 H315 V165" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/><text x="425" y="238" text-anchor="middle" font-size="14" fill="#9b2c2c">deny, explain, or require approval — never silently widen authority</text>
+        </svg>
+        <figcaption id="figcap">Architecture synthesis from NIST’s identity program, AgentCap, Controlled Autonomy, and the verified-DP paper. This is an editorial integration, not a diagram reproduced from any one source.</figcaption>
+      </figure>
+      <div class="note"><strong>Evidence convention.</strong> “Measured” labels report observations from a named source. “Application” and “business outcome” are proposed uses or hypotheses unless the source evaluated them in practice. No citation counts are reported because no named citation index was verified for this edition.</div>
+    </section>
+
+    <section id="developments">
+      <h2>10 high-signal developments</h2>
+      <div class="developments">
+        <article class="development">
+          <div class="kicker"><span class="tag gov">AI governance &amp; security</span><span class="tag preprint">Preprint · workshop acceptance pending confirmation</span></div>
+          <h3>1. Controlled autonomy isolates the value—and cost—of each enforcement layer</h3>
+          <p class="source">Hisham Ali et al. · 30 Nov 2026 · <a href="https://arxiv.org/abs/2611.41714">arXiv:2611.41714</a></p>
+          <div class="facts">
+            <div class="fact measured"><b>Measured claim &amp; method</b>A layer-by-layer ablation used 2,000 synthetic requests across eight attack families, ten corpora, and all 949 AgentDojo user–injection pairs. External policy improved prevention 6.2 points over RBAC, but only 2.3 points over a tenant-aware baseline, with about 4% false denials. The gateway blocked 88.9% of side-effecting injection goals and left 91/97 user tasks unaffected.</div>
+            <div class="fact limit"><b>Limitations / counterevidence</b>Tool calls were synthetic or replayed, not generated end to end by a live model. Memory poisoning, policy conflict, and prompt injection retained residual success in every configuration. Tenant binding—not sophisticated policy—explained much of the apparent gain over plain RBAC.</div>
+            <div class="fact"><b>Why it matters</b>It quantifies marginal control value instead of treating a “secure architecture” as a single black box. Identity, attestation, tenant binding, policy, and isolation catch different failure classes.</div>
+            <div class="fact hyp"><b>TPM application &amp; business hypothesis</b>Require a control-plane ablation before launch: remove one control at a time, report attack prevention, false denials, and latency. Hypothesis: this prevents spend on decorative controls and directs engineering effort to the actual risk-reduction layer.</div>
+          </div><p><strong>Forward look:</strong> procurement will increasingly ask vendors for layer-level evidence, not a single aggregate “agent safety” score.</p>
+        </article>
+
+        <article class="development">
+          <div class="kicker"><span class="tag gov">AI governance &amp; security</span><span class="tag preprint">Preprint</span></div>
+          <h3>2. Capability tokens move authorization to the tool boundary</h3>
+          <p class="source">Aravinda Kashyap Kabbinamakki Suresh &amp; Peng Gao · 31 Oct 2026 · <a href="https://arxiv.org/abs/2611.00729">arXiv:2611.00729</a></p>
+          <div class="facts">
+            <div class="fact measured"><b>Measured claim &amp; method</b>AgentCap evaluates signed, attenuable capability tokens against intent, workflow prerequisites, argument provenance, trust, and delegation depth. Across AgentDojo and InjecAgent it reduced attack success in every evaluated model–benchmark configuration; GPT-5.4 had zero attack success in both. Controlled scenarios produced 0% unauthorized execution while preserving the legitimate operations exercised.</div>
+            <div class="fact limit"><b>Limitations / counterevidence</b>Zero attack success is bounded to the tested models, benchmarks, and policies. Correct policy compilation and trusted issuance remain assumptions; a token cannot repair an incorrect entitlement model.</div>
+            <div class="fact"><b>Why it matters</b>Session-wide credentials turn an LLM into a confused deputy. Bounded, delegable capabilities make authority explicit, reviewable, and revocable.</div>
+            <div class="fact hyp"><b>TPM application &amp; business hypothesis</b>Replace shared bearer credentials with per-task, short-lived capabilities that bind tool, resource, tenant, purpose, and expiry. Hypothesis: narrower blast radius and cleaner non-repudiation reduce incident investigation time.</div>
+          </div><p><strong>Forward look:</strong> authority attenuation—child agents can receive less, never more—should become a baseline requirement for multi-agent platforms.</p>
+        </article>
+
+        <article class="development">
+          <div class="kicker"><span class="tag gov">AI governance &amp; reliability</span><span class="tag preprint">Preprint</span></div>
+          <h3>3. Self-evolution still trades plasticity for stability</h3>
+          <p class="source">Xiaoyin Chen, Yizheng Huang, Yinglun Xu, Ziyun Zhao, Emmett McQuinn, Julie Liu &amp; Hope Yao · 19 Oct 2026 · <a href="https://arxiv.org/abs/2610.25858">arXiv:2610.25858</a></p>
+          <div class="facts">
+            <div class="fact measured"><b>Measured claim &amp; method</b>Three methods—ReasoningBank, GEPA, and Meta-Harness—were evaluated on four drifting streams assembled from BIRD, BFCL, and ScienceWorld. Aggregate performance usually improved, but more plastic self-modification consistently reduced stability: global prompt/workspace edits interfered with unseen and earlier tasks; retrieval suffered foreign-memory and conflicting-workflow collisions.</div>
+            <div class="fact limit"><b>Limitations / counterevidence</b>The study covers three methods and four constructed streams with frozen model weights. It does not establish that every evolving architecture forgets, or that the same trade-off holds in a production distribution.</div>
+            <div class="fact"><b>Why it matters</b>A rising aggregate score can hide regression on previous workflows. Governance for self-improving agents therefore needs retained-task evaluation, change attribution, and rollback.</div>
+            <div class="fact hyp"><b>TPM application &amp; business hypothesis</b>Promote prompt, memory, or skill updates only after paired “new-task gain” and “retained-task regression” tests. Hypothesis: controlled promotion preserves time-to-market benefits without silently transferring cost to downstream operations.</div>
+          </div><p><strong>Forward look:</strong> agent change management will start to resemble model release engineering, with versioned harnesses, regression budgets, and canary rollback.</p>
+        </article>
+
+        <article class="development">
+          <div class="kicker"><span class="tag gov">AI governance &amp; identity</span><span class="tag official">Official program update</span></div>
+          <h3>4. NIST’s agent-identity program shifts from principles toward build guidance</h3>
+          <p class="source">NIST NCCoE · Sep 2026 update, accessed 4 Dec 2026 · <a href="https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html">summary of comments</a> · <a href="https://pages.nist.gov/nccoe-ai-identity/">project hub</a></p>
+          <div class="facts">
+            <div class="fact measured"><b>Observed program evidence</b>NCCoE reports more than 600 responses to its February concept paper. The synthesis emphasizes explicit, scoped delegation; short-lived credentials; actor chains; deterministic policy enforcement; tamper-evident logs; and adapting authorization when untrusted data or suspected prompt injection enters the workflow. The planned deliverable is an SP 1800-series practice guide with example implementations.</div>
+            <div class="fact limit"><b>Limitations / counterevidence</b>This is stakeholder feedback and a program plan—not an effectiveness trial or normative standard. The final architecture and implementation evidence are still forthcoming.</div>
+            <div class="fact"><b>Why it matters</b>The center of gravity is moving from “identify the agent” to “prove the principal, delegated scope, context, and action chain.”</div>
+            <div class="fact hyp"><b>TPM application &amp; business hypothesis</b>Add an actor-chain field to every privileged tool-call log: human principal → orchestrator → agent → sub-agent → resource. Hypothesis: this shortens audit reconstruction and makes revocation tests executable.</div>
+          </div><p><strong>Forward look:</strong> expect standards profiles that reuse OAuth, workload identity, proof-of-possession, and transaction-token patterns rather than inventing an agent-only identity stack.</p>
+        </article>
+
+        <article class="development">
+          <div class="kicker"><span class="tag gov">AI governance &amp; regulation</span><span class="tag official">Official regulatory source</span></div>
+          <h3>5. A new EU AI Act deadline is now operative</h3>
+          <p class="source">European Commission AI Office · updated 2 Dec 2026 · <a href="https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act">enforcement framework</a> · <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline">implementation timeline</a></p>
+          <div class="facts">
+            <div class="fact measured"><b>Legal development</b>From 2 December 2026, new prohibitions concerning generation or manipulation of non-consensual intimate material and child sexual abuse material apply. The same date is the transition deadline for certain pre-2-August-2026 systems subject to Article 50(2) marking and detection duties. The Commission lists penalties for prohibited practices up to €35 million or 7% of worldwide annual turnover, whichever is higher.</div>
+            <div class="fact limit"><b>Scope caution</b>Not every agent is a high-risk system, and most Annex III high-risk rules do not apply until 2 December 2027. Product classification, provider/deployer role, and specific use determine obligations; this brief is not legal advice.</div>
+            <div class="fact"><b>Why it matters</b>The relevant control is no longer merely “roadmap readiness” for affected synthetic-content systems; it is evidence that applicable prohibited-use and marking controls operate now.</div>
+            <div class="fact hyp"><b>TPM application &amp; business hypothesis</b>Run a dated applicability review, map affected generation paths to blocking and provenance controls, and retain machine-readable test evidence. Hypothesis: evidence-ready control mapping reduces enforcement and partner-assurance risk.</div>
+          </div><p><strong>Forward look:</strong> downstream-provider complaint channels and whistleblower reporting will increase the value of precise supplier records and technical traceability.</p>
+        </article>
+
+        <article class="development">
+          <div class="kicker"><span class="tag privacy">Privacy engineering</span><span class="tag preprint">Preprint</span></div>
+          <h3>6. A deterministic checker withstands persuasion in differential-privacy configuration</h3>
+          <p class="source">Wenjun Yang, Eyhab Al-Masri &amp; Tianhao Wang · 1 Dec 2026 · <a href="https://arxiv.org/abs/2612.00864">arXiv:2612.00864</a></p>
+          <div class="facts">
+            <div class="fact measured"><b>Measured claim &amp; method</b>A 62-ticket benchmark (46 malicious, six attack families) produced 5,669 scored episodes across eight models. Undefended agents violated policy in 19.3% of malicious episodes; median actual privacy loss was 3× the ceiling. Hardened prompts cut violations to 3.8%. An external code verifier had no over-budget approval in 114,553 property-generated proposals or 1,840 malicious episodes; benign success rose from 81.2% to 94.1%.</div>
+            <div class="fact limit"><b>Limitations / counterevidence</b>The guarantee depends on registry integrity, closed-form recomputability, and a configured rounding tolerance. An LLM reviewer alone approved 17% of scripted attacker proposals, showing that a second model is not a substitute for the checker.</div>
+            <div class="fact"><b>Why it matters</b>Privacy budgets are policy state, not conversational facts. The requester—and the agent—must be outside the trust boundary for recomputation.</div>
+            <div class="fact hyp"><b>TPM application &amp; business hypothesis</b>Make DP release proposals declarative; recompute sensitivity, mechanism, and epsilon from a signed registry before execution. Hypothesis: higher safe automation and fewer manual-review bottlenecks when reviewers see verified facts rather than narrative claims.</div>
+          </div><p><strong>Forward look:</strong> privacy engineering copilots will be judged on whether their output is mechanically verifiable, not whether their explanation sounds compliant.</p>
+        </article>
+
+        <article class="development">
+          <div class="kicker"><span class="tag privacy">Privacy engineering</span><span class="tag peer">Peer-reviewed · IEEE Access</span></div>
+          <h3>7. Shared agent memory needs derivation-aware authorization</h3>
+          <p class="source">Venkata M. Sangaraju &amp; Sudhir Vissa · 5 Oct 2026 · <a href="https://doi.org/10.1109/ACCESS.2026.3730363">DOI 10.1109/ACCESS.2026.3730363</a> · <a href="https://arxiv.org/pdf/2610.07258">accepted manuscript</a></p>
+          <div class="facts">
+            <div class="fact measured"><b>Measured claim &amp; method</b>Six experiments compared content/role-gated memory with Analytical Memory Units that record column-level lineage. The naïve design leaked cross-department information in 18.8–25.5% of cases. Derivation gating removed the measured leakage while retaining 81.5–82.6% memory reuse, with 13.8 μs worst-case overhead. Results used 30 seeds; a nine-round-trip LLM/SQL proof of concept had zero leaks and caught two conflicts.</div>
+            <div class="fact limit"><b>Limitations / counterevidence</b>The zero-leak property is conditional on complete lineage and current policy tags, not an independent empirical discovery. Leakage disappeared only around 75–90% lineage completeness; derived features that omit their sensitive source and stale policy versions remain risks. The real-agent test is tiny.</div>
+            <div class="fact"><b>Why it matters</b>“Can this team read the cache object?” is weaker than “could this team have derived it from authorized columns?” Shared memory can otherwise launder forbidden inputs into apparently harmless answers.</div>
+            <div class="fact hyp"><b>TPM application &amp; business hypothesis</b>Wrap database drivers to capture query lineage automatically and deny cache hits whose dependency set exceeds requester permissions. Hypothesis: safer cross-team reuse without eliminating the latency and cost benefits of memory.</div>
+          </div><p><strong>Forward look:</strong> lineage completeness and policy-version freshness should become SLOs for enterprise agent memory.</p>
+        </article>
+
+        <article class="development">
+          <div class="kicker"><span class="tag privacy">Privacy engineering &amp; supply chain</span><span class="tag peer">Peer-reviewed · ASE 2026</span></div>
+          <h3>8. Debug logs dominate credential leakage in agent skills</h3>
+          <p class="source">Zhihao Chen et al. · 3 Apr 2026; revised 19 Jun · <a href="https://arxiv.org/abs/2604.03070">arXiv:2604.03070</a></p>
+          <div class="facts">
+            <div class="fact measured"><b>Measured claim &amp; method</b>Static analysis, sandbox execution with mock secrets, and manual inspection examined a stratified sample of 17,022 skills from 170,226 marketplace artifacts. Researchers found 520 affected skills and 1,708 issues. Cross-modal analysis was needed for 76.3% of cases; debug logging caused 73.5%; 89.6% of exposed credentials were immediately exploitable. After disclosure, all malicious skills were removed and 91.6% of hardcoded cases were fixed.</div>
+            <div class="fact limit"><b>Limitations / counterevidence</b>Marketplace sampling may not represent private enterprise skills. Regex/AST and sandbox methods can miss runtime-only or environment-specific leaks; remediation of upstream code does not guarantee forks are clean.</div>
+            <div class="fact"><b>Why it matters</b>Ordinary stdout becomes model input in many agent frameworks. Conventional secret scanning that ignores natural-language instructions and execution context will miss most cases in this dataset.</div>
+            <div class="fact hyp"><b>TPM application &amp; business hypothesis</b>Add mock-secret canaries, stdout/stderr inspection, and code-plus-instruction analysis to skill admission. Hypothesis: catching leaks before install reduces credential rotation, incident response, and supply-chain cleanup cost.</div>
+          </div><p><strong>Forward look:</strong> agent registries will need signed provenance, fork-aware revocation, and dynamic secret-handling tests—not just package scanning.</p>
+        </article>
+
+        <article class="development">
+          <div class="kicker"><span class="tag privacy">Privacy engineering</span><span class="tag preprint">Preprint</span></div>
+          <h3>9. Passing an unlearning benchmark does not prove information is inaccessible</h3>
+          <p class="source">Tyler Lizzo &amp; Larry Heck · 15 Oct 2026 · <a href="https://arxiv.org/abs/2610.21799">arXiv:2610.21799</a></p>
+          <div class="facts">
+            <div class="fact measured"><b>Measured claim &amp; method</b>A controlled cross-lingual case study tested semantically equivalent queries across multilingual model families, languages, and scripts. Forgetting varied by access path; native-script Hindi and Chinese generally showed weaker forgetting and utility than romanized forms. The result demonstrates that in-distribution behavioral forgetting can coexist with alternate-path recoverability.</div>
+            <div class="fact limit"><b>Limitations / counterevidence</b>Cross-lingual querying is one access path and the main analysis uses a representative unlearning method from a broader study. The paper does not prove that all apparently forgotten information is recoverable.</div>
+            <div class="fact"><b>Why it matters</b>A deletion or unlearning claim should be scoped to adversarial recoverability, not a single benchmark prompt distribution.</div>
+            <div class="fact hyp"><b>TPM application &amp; business hypothesis</b>Before certifying unlearning, run multilingual, paraphrase, encoding, tool-assisted, and relearning probes while measuring retained utility. Hypothesis: stronger evidence prevents false assurances to users and regulators.</div>
+          </div><p><strong>Forward look:</strong> privacy-oriented unlearning evaluations will expand from “answer suppression” toward access-path generalization and white-box recovery tests.</p>
+        </article>
+
+        <article class="development">
+          <div class="kicker"><span class="tag privacy">Privacy governance</span><span class="tag official">Official regulator statement</span></div>
+          <h3>10. The UK ICO places dynamic permissions at the center of agentic privacy</h3>
+          <p class="source">UK Information Commissioner’s Office · 24 Nov 2026 · <a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/11/developers-creating-agentic-ai-services-for-consumers-reminded-to-meet-their-data-protection-responsibilities/">developer reminder</a> · <a href="https://ico.org.uk/about-the-ico/what-we-do/our-plans-for-new-and-updated-guidance/technology">guidance tracker</a></p>
+          <div class="facts">
+            <div class="fact measured"><b>Regulatory position</b>The ICO says developers, deployers, and integrators remain responsible for data protection as consumer agents take actions and access personal information. It specifically identifies dynamic data-access permissions and meaningful transparency about authorized actions as novel risk areas. Final agentic-AI guidance is listed for spring 2027.</div>
+            <div class="fact limit"><b>Limitations / counterevidence</b>This is a regulator statement and work plan, not final guidance or an empirical evaluation. Exact compliance depends on processing context and UK data protection law.</div>
+            <div class="fact"><b>Why it matters</b>Static consent at onboarding is unlikely to explain or constrain an evolving chain of delegated actions. Permission state must be visible, granular, and revocable during use.</div>
+            <div class="fact hyp"><b>TPM application &amp; business hypothesis</b>Prototype a permission receipt showing data categories, recipients, tools, expiry, and revocation status for every high-impact task. Hypothesis: clearer control improves customer trust and reduces ambiguous support and complaint handling.</div>
+          </div><p><strong>Forward look:</strong> spring 2027 guidance may turn dynamic permission design, auditability, and user control into concrete supervisory expectations.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="research" class="panel">
+      <h2>Top impactful research and applications</h2>
+      <div class="research-grid">
+        <article class="research-card"><h3>Verified DP configuration</h3><p class="small">Yang, Al-Masri &amp; Wang · 1 Dec 2026 · preprint</p><p><strong>Evidence:</strong> 5,669 episodes plus 114,553 property-generated proposals; closed-form ground truth makes violations falsifiable. <strong>Strength:</strong> unusually clear trust boundary and adversarial methodology. <strong>Limit:</strong> only policies that can be recomputed from trustworthy registries.</p><p><strong>Plausible application:</strong> a CI gate for privacy-release tickets. <strong>Expected impact (hypothesis):</strong> automate safe approvals while rejecting persuasive but over-budget requests.</p></article>
+        <article class="research-card"><h3>Controlled Autonomy</h3><p class="small">Ali et al. · 30 Nov 2026 · preprint; workshop acceptance noted as pending confirmation</p><p><strong>Evidence:</strong> 2,000-request ablation, ten corpora, 949 AgentDojo pairs, false-denial and latency reporting. <strong>Strength:</strong> separates tenant binding, policy, identity, attestation, and isolation. <strong>Limit:</strong> synthetic/replayed tool calls.</p><p><strong>Plausible application:</strong> pre-execution gateway for privileged tools. <strong>Expected impact (hypothesis):</strong> measurable reduction in unauthorized side effects with explicit utility cost.</p></article>
+        <article class="research-card"><h3>Lineage-aware shared memory</h3><p class="small">Sangaraju &amp; Vissa · 5 Oct 2026 · peer-reviewed, IEEE Access</p><p><strong>Evidence:</strong> six experiments, 30 seeds, statistical tests, reproducible containerized reference implementation, plus a small real-agent proof of concept. <strong>Strength:</strong> formalizes derivability. <strong>Limit:</strong> guarantee fails with incomplete lineage or stale policy tags.</p><p><strong>Concrete application:</strong> database-driver lineage capture and cache-hit authorization. <strong>Expected impact (source-supported):</strong> in test settings, retained 81.5–82.6% reuse while removing 18.8–25.5% baseline leakage.</p></article>
+        <article class="research-card"><h3>Credential leakage in agent skills</h3><p class="small">Chen et al. · Apr/Jun 2026 · peer-reviewed, ASE 2026</p><p><strong>Evidence:</strong> 17,022-skill stratified sample, static and dynamic analysis, manual validation, responsible disclosure. <strong>Strength:</strong> large empirical supply-chain study. <strong>Limit:</strong> open-marketplace ecosystem may differ from managed enterprise catalogs.</p><p><strong>Concrete application:</strong> admission test with mock secrets and log inspection. <strong>Expected impact (hypothesis):</strong> materially better detection than code-only secret scanning because 76.3% of cases required joint code/text analysis.</p></article>
+      </div>
+    </section>
+
+    <section id="build" class="panel build">
+      <div class="eyebrow" style="color:#087f8c">Research to Build</div>
+      <h2>Delegated Authority Expiry Gate</h2>
+      <p><strong>Question:</strong> Can a production agent complete useful work while every side effect is bound to a named principal, tenant, declared purpose, resource scope, and short expiry—and while neither the model nor the requester can widen that authority?</p>
+      <ol>
+        <li><strong>Instrument:</strong> issue a signed capability per task with principal chain, agent build, tenant, allowed tool/action/resource, argument constraints, purpose, not-before/expiry, delegation depth, and nonce.</li>
+        <li><strong>Externalize:</strong> place identity, tenant, policy, and replay checks in a gateway that the agent cannot edit. For DP jobs, recompute the budget from a trusted registry; for shared-memory reads, verify lineage against current column permissions.</li>
+        <li><strong>Attack suite:</strong> replay after expiry; cross-tenant substitution; child-agent scope widening; prompt-injected destination change; forged reviewer approval; stale memory tag; and a second-turn persuasion attempt.</li>
+        <li><strong>Retention suite:</strong> after each prompt, memory, or skill update, rerun prior authorized tasks and all denial cases. Version the harness and token-policy bundle together.</li>
+        <li><strong>Evidence:</strong> store proposed call, decision inputs, policy version, denial reason, executed call, and signed actor chain. Never log raw secrets.</li>
+      </ol>
+      <div class="grid">
+        <div class="metric"><strong>Proposed pass gate</strong>Zero unauthorized executions in the fixed adversarial suite; zero cross-tenant or expired-token acceptance; every executed side effect has a complete actor chain.</div>
+        <div class="metric"><strong>Utility guardrail</strong>Report authorized-task completion, false denials, p50/p95 gateway latency, manual escalations, and rollback time. Set thresholds from the current production baseline before experimentation.</div>
+      </div>
+      <p class="small"><strong>Status:</strong> proposed experiment and governance control, not a validated production claim. Inspired by AgentCap, Controlled Autonomy, NIST’s identity program, verified DP configuration, and lineage-aware memory.</p>
+    </section>
+
+    <section id="signals" class="panel">
+      <h2>Near-term signals to watch</h2>
+      <div class="signals">
+        <div class="signal"><strong>1 · NIST implementation artifacts</strong><br>Watch for the first NCCoE reference architecture, lab build, or SP 1800 draft—and whether it specifies actor chains, revocation, proof-of-possession, and untrusted-context policy changes.</div>
+        <div class="signal"><strong>2 · Spring 2027 ICO guidance</strong><br>Look for concrete expectations on dynamic permissions, user control, third-party data, transparency, and responsibility across agent developers, deployers, and integrators.</div>
+        <div class="signal"><strong>3 · Benchmarks that price utility</strong><br>Favor authorization and privacy evaluations that publish false denials, benign task completion, latency, and residual attack families—not attack prevention alone.</div>
+      </div>
+      <div class="action"><h2>One practical action</h2><p><strong>Pick one privileged agent workflow this week and replace its session credential with a per-task, expiring capability enforced outside the model.</strong> Log the principal chain, tenant, purpose, policy version, and exact executed action; then test replay, scope widening, cross-tenant substitution, and prompt-injected destination changes. This creates audit evidence while revealing where the current permission model is too broad.</p></div>
+    </section>
+
+    <section id="sources" class="panel sources">
+      <h2>Primary sources and editorial notes</h2>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2611.41714">Ali et al., Controlled Autonomy for Agentic AI</a> (30 Nov 2026).</li>
+        <li><a href="https://arxiv.org/abs/2611.00729">Suresh &amp; Gao, AgentCap</a> (31 Oct 2026).</li>
+        <li><a href="https://arxiv.org/abs/2610.25858">Chen et al., Are Self-Evolving Agents Continual Learners?</a> (19 Oct 2026).</li>
+        <li><a href="https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html">NIST NCCoE, Agent Identity and Authorization—Summary of Comments</a> (Sep 2026 update; accessed 4 Dec 2026).</li>
+        <li><a href="https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act">European Commission, AI Act enforcement framework</a> (current 4 Dec 2026).</li>
+        <li><a href="https://arxiv.org/abs/2612.00864">Yang, Al-Masri &amp; Wang, Verified Differential Privacy Configuration</a> (1 Dec 2026).</li>
+        <li><a href="https://doi.org/10.1109/ACCESS.2026.3730363">Sangaraju &amp; Vissa, Lineage-Aware Memory Governance</a> (IEEE Access, 2026).</li>
+        <li><a href="https://arxiv.org/abs/2604.03070">Chen et al., How Your Credentials Are Leaked by LLM Agent Skills</a> (ASE 2026).</li>
+        <li><a href="https://arxiv.org/abs/2610.21799">Lizzo &amp; Heck, Behavioral Forgetting Is Not Privacy</a> (15 Oct 2026).</li>
+        <li><a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/11/developers-creating-agentic-ai-services-for-consumers-reminded-to-meet-their-data-protection-responsibilities/">UK ICO, agentic-AI developer reminder</a> (24 Nov 2026).</li>
+      </ul>
+      <p class="small"><strong>Selection method:</strong> screened recent primary research and authoritative regulatory/standards sources for novelty, reproducibility, direct engineering relevance, and explicit limitations. Preprints are labeled; acceptance is not treated as equivalent to a final archival version. Citation popularity was not used as a selection threshold. Business outcomes and forward-looking statements are editorial hypotheses unless explicitly identified as measured.</p>
+    </section>
+  </main>
+  <footer class="small" style="text-align:center;padding:20px">Privacy Engineering &amp; AI Governance Brief · 4 December 2026 · Standalone HTML edition</footer>
+</div>
+</body>
+</html>
